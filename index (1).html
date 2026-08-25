@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Everything ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0d0714 0%, #1a0927 50%, #290826 100%);
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            padding-bottom: 60px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Background Particles */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            color: rgba(255, 120, 180, 0.35);
+            font-size: 18px;
+            animation: floatUp 9s linear infinite;
+            bottom: -50px;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+            20% { opacity: 0.7; }
+            100% { transform: translateY(-115vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        /* Header & Navigation Bar */
+        header {
+            text-align: center;
+            padding: 30px 20px 15px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #ff75ac;
+            text-shadow: 0 0 15px rgba(255, 117, 172, 0.5);
+            margin-bottom: 5px;
+        }
+
+        .header-subtitle {
+            font-size: 0.95rem;
+            color: #d1d5db;
+            font-weight: 300;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px auto 10px;
+            max-width: 600px;
+            flex-wrap: wrap;
+            padding: 0 10px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #e2e8f0;
+            padding: 10px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 8px 20px rgba(255, 65, 108, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.6s ease-in-out forwards;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Glassmorphism Card Wrapper */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            padding: 35px 28px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 117, 172, 0.1);
+            margin-top: 15px;
+        }
+
+        /* SECTION 1: LETTER */
+        .letter-text {
+            line-height: 1.85;
+            color: #e2e8f0;
+            font-size: 1.02rem;
+            font-weight: 300;
+        }
+
+        .letter-text p {
+            margin-bottom: 20px;
+        }
+
+        .letter-highlight {
+            color: #ff9ebb;
+            font-weight: 500;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #ff75ac;
+            text-align: right;
+            margin-top: 25px;
+        }
+
+        /* SECTION 2: OPEN WHEN ENVELOPES */
+        .open-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .envelope-card {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 117, 172, 0.2);
+            border-radius: 18px;
+            padding: 22px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .envelope-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 117, 172, 0.15);
+            border-color: rgba(255, 117, 172, 0.5);
+            box-shadow: 0 10px 25px rgba(255, 117, 172, 0.2);
+        }
+
+        .env-icon { font-size: 2.2rem; margin-bottom: 8px; }
+        .env-title { font-size: 1rem; font-weight: 500; color: #ffd1dc; }
+
+        /* Modal Popup for Envelopes */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-body {
+            background: #1e112a;
+            border: 1px solid rgba(255, 117, 172, 0.4);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            animation: modalPop 0.4s ease-out;
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-text {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #f1f5f9;
+            margin: 15px 0 25px;
+        }
+
+        .close-btn {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white; border: none;
+            padding: 10px 25px; border-radius: 25px;
+            cursor: pointer; font-size: 0.9rem;
+        }
+
+        /* SECTION 3: OUR TIMELINE */
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid rgba(255, 117, 172, 0.3);
+            margin-left: 10px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 20px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -29px;
+            top: 2px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #ff416c;
+            box-shadow: 0 0 10px #ff416c;
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: #ff9ebb;
+            font-weight: 500;
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin: 4px 0;
+        }
+
+        .timeline-desc {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* SECTION 4: LOVE CARD DECK */
+        .deck-container {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .love-card {
+            background: linear-gradient(135deg, rgba(255, 117, 172, 0.15), rgba(255, 65, 108, 0.25));
+            border: 1px solid rgba(255, 117, 172, 0.4);
+            border-radius: 20px;
+            padding: 40px 25px;
+            min-height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .love-card-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.7rem;
+            color: #ffd1dc;
+            line-height: 1.5;
+        }
+
+        .draw-btn {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white; border: none;
+            padding: 12px 30px; font-size: 1rem;
+            border-radius: 50px; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 65, 108, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .draw-btn:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-particles" id="particles"></div>
+
+    <header>
+        <div class="header-title">Happy Birthday, My Wifey! 🎂✨</div>
+        <div class="header-subtitle">A special interactive surprise created just for you ❤️</div>
+    </header>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('letter')">💌 Love Letter</button>
+        <button class="tab-btn" onclick="switchTab('openwhen')">✉️ Open When...</button>
+        <button class="tab-btn" onclick="switchTab('timeline')">✨ Our Journey</button>
+        <button class="tab-btn" onclick="switchTab('deck')">💖 Love Deck</button>
+    </div>
+
+    <div class="container">
+
+        <!-- TAB 1: LETTER -->
+        <div id="letter" class="tab-content active">
+            <div class="glass-card">
+                <div class="letter-text">
+                    <p><span class="letter-highlight">Happiest Birthday to the light of my life! 💖</span> Ever since you entered my world, every single moment has become brighter and more beautiful. You mean everything to me, my love. I promise to cherish you, protect your beautiful smile, and love you more with each passing day. Thank you for being my dream girl and my future. Be mine forever! Love you endlessly, my wifey! 🥺❤️🎉</p>
+
+                    <p>You aren't just my partner; you are my safe space, my biggest motivation, and the main character in my entire world. Every single day with you feels like a gift, and no matter how much time passes, my heart still skips a beat whenever I see you smile.</p>
+
+                    <p>On this special day, I want you to remember how extraordinarily loved and valued you are. I promise to always stand by your side, to hold your hand through every chapter ahead, and to make sure your life is filled with the same endless warmth and happiness you bring into mine. Thank you for loving me so purely, for caring for me, and for simply being the wonderful person you are.</p>
+
+                    <p>May this new year bring you all the success, joy, and sweet moments you deserve. I can't wait to be by your side soon, celebrate you properly, and keep building our beautiful future together. Happy Birthday again, my forever girl! 🎂✨💖</p>
+                </div>
+                <div class="signature">Forever yours ❤️</div>
+            </div>
+        </div>
+
+        <!-- TAB 2: OPEN WHEN -->
+        <div id="openwhen" class="tab-content">
+            <div class="open-grid">
+                <div class="envelope-card" onclick="openModal('Open When You Miss Me 🥺', 'Remember that distance doesn't change how deeply I love you. Close your eyes, take a deep breath, and know that I am thinking of you right at this exact moment too! ❤️')">
+                    <div class="env-icon">🥺</div>
+                    <div class="env-title">Open When You Miss Me</div>
+                </div>
+                <div class="envelope-card" onclick="openModal('Open When You Are Sad 🌧️', 'I wish I could be there right now to wrap my arms around you. Remember that you are strong, so deeply loved, and this feeling will pass. Smile for me, my wifey! 💕')">
+                    <div class="env-icon">🌧️</div>
+                    <div class="env-title">Open When You Are Sad</div>
+                </div>
+                <div class="envelope-card" onclick="openModal('Open When You Can't Sleep 🌙', 'Think of all our happiest memories together—our dates, our laughs, and our long talks. Sleep peacefully knowing you are my entire world. Goodnight my love! ✨')">
+                    <div class="env-icon">🌙</div>
+                    <div class="env-title">Open When You Can't Sleep</div>
+                </div>
+                <div class="envelope-card" onclick="openModal('Open When You Need a Reminder 💖', 'In case you forgot today: You are beautiful, insanely talented, precious to me, and the best thing that ever happened to my life. Don't ever forget it! 🥰')">
+                    <div class="env-icon">💖</div>
+                    <div class="env-title">Open When You Need a Reminder</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: OUR TIMELINE -->
+        <div id="timeline" class="tab-content">
+            <div class="glass-card">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">The Day We Met</div>
+                        <div class="timeline-title">The Best Beginning ❤️</div>
+                        <div class="timeline-desc">The magical moment you walked into my life and completely redefined what true happiness means to me.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">Our Special Moments</div>
+                        <div class="timeline-title">Cinema Screenings & Dates 🍿</div>
+                        <div class="timeline-desc">From cozy morning movie screenings at Scope CCC to quiet long walks—every moment with you feels like a dream.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">Today & Forever</div>
+                        <div class="timeline-title">Happy Birthday My Love 🎂</div>
+                        <div class="timeline-desc">Celebrating another beautiful year of your life, looking forward to building our dream future side by side.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: LOVE DECK -->
+        <div id="deck" class="tab-content">
+            <div class="glass-card deck-container">
+                <div class="love-card" id="loveCard">
+                    <div class="love-card-text" id="cardText">Tap the button below to draw a reason why I love you! 💕</div>
+                </div>
+                <button class="draw-btn" onclick="drawCard()">Draw a Reason 💖</button>
+            </div>
+        </div>
+
+        <footer>
+            Created with all my heart & soul, just for you. ❤️
+        </footer>
+    </div>
+
+    <!-- Modal for Open When -->
+    <div class="modal" id="openModal">
+        <div class="modal-body">
+            <h3 id="modalTitle" style="color: #ff75ac; font-family: 'Dancing Script', cursive; font-size: 1.8rem;"></h3>
+            <p class="modal-text" id="modalContent"></p>
+            <button class="close-btn" onclick="closeModal()">Close Letter 💌</button>
+        </div>
+    </div>
+
+    <script>
+        // Background particles
+        const container = document.getElementById('particles');
+        const icons = ['❤️', '💖', '✨', '🌸', '💕'];
+        for (let i = 0; i < 22; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.innerText = icons[Math.floor(Math.random() * icons.length)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            p.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(p);
+        }
+
+        // Tab Switching
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Modal Handler
+        function openModal(title, content) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalContent').innerText = content;
+            document.getElementById('openModal').style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('openModal').style.display = 'none';
+        }
+
+        // Love Card Deck Reasons
+        const reasons = [
+            "Your beautiful smile literally lights up my darkest days. 😊❤️",
+            "The way you care for me makes me feel like the luckiest person alive. 🥺💖",
+            "You are not just my wifey, but my absolute best friend and safe space. ✨",
+            "Even in silence, being with you feels so comforting and complete. 💕",
+            "Your sweet laughter is my absolute favorite sound in the world. 🎶",
+            "I love the way you always encourage me and believe in me. 🌟",
+            "Simply because you are YOU—the main character of my life! 👸❤️"
+        ];
+
+        function drawCard() {
+            const cardText = document.getElementById('cardText');
+            const randomReason = reasons[Math.floor(Math.random() * reasons.length)];
+            cardText.style.opacity = '0';
+            setTimeout(() => {
+                cardText.innerText = randomReason;
+                cardText.style.opacity = '1';
+            }, 200);
+        }
+    </script>
+</body>
+</html>
